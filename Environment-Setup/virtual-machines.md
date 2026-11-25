@@ -5,7 +5,7 @@
 | VM | OS | Role | RAM | Storage | IP |
 |---|---|---|---|---|---|
 | Kali Linux | Kali Rolling | Attack simulation | 1.5 GB | 80 GB | 192.168.216.133 |
-| Windows Target | Windows 10/11 | Target endpoint | 1.5 GB | 60 GB | 192.168.216.131 |
+| Windows Target | Windows 10 | Target endpoint | 1.5 GB | 60 GB | 192.168.216.131 |
 | Wazuh Manager | Ubuntu 22.04 LTS | SIEM / HIDS | 6 GB | 50 GB | 192.168.216.130 |
 
 
