@@ -11,7 +11,7 @@
 
 ## Hypervisor
 
-`VMWare`
+### `VMWare`
 
 ## Snapshot Strategy
 
