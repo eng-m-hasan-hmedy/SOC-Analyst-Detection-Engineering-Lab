@@ -6,10 +6,10 @@ This section documents the configuration of the home lab environment used for th
 
 | File | Description |
 |---|---|
-| [network-design.md](network-design.md) | Network topology and IP addressing |
+| [network-design.md](Netowrk Topology.md) | Network topology and IP addressing |
 | [virtual-machines.md](virtual-machines.md) | VM specifications and OS details |
 | [wazuh-setup.md](wazuh-setup.md) | Wazuh installation and agent configuration |
-| [sysmon-configuration.md](sysmon-configuration.md) | Sysmon deployment and config notes |
+| [sysmon-configuration.md](Sysmon-configuration.md) | Sysmon deployment and config notes |
 
 ## Screenshots
 
