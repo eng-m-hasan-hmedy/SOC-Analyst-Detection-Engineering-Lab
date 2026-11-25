@@ -1,6 +1,6 @@
 # Project Network Topology
 
-<img width="4440" height="4572" alt="image" src="https://github.com/user-attachments/assets/989b376c-7bdc-4df3-9bb2-b6ac3a3b1c8d" />
+<img width="4440" height="4572" alt="Project Network Topology" src="https://github.com/user-attachments/assets/989b376c-7bdc-4df3-9bb2-b6ac3a3b1c8d" />
 
 ## Notes
 
