@@ -8,7 +8,7 @@ Sysmon (System Monitor) is deployed on the Windows target VM to provide enhanced
 
 Downloaded `Sysmon.zip` from: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
 
-Transferred to Windows VM via VirtualBox shared folder, extracted to Desktop.
+Transferred to Windows VM via VMWare workstation shared folder, extracted to Desktop.
 
 Install command (PowerShell as Administrator on Windows VM):
 ```powershell
