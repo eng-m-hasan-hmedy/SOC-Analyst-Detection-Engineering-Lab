@@ -1,4 +1,4 @@
-# Lab Setup
+# Environment Setup
 
 This section documents the configuration of the home lab environment used for this project.
 
