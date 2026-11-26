@@ -233,6 +233,38 @@ This configuration allows the controlled brute-force simulation to proceed witho
 
 ## 5. Simulated Activity
 
+### Attack Execution
+
+A controlled RDP brute-force simulation was launched from Kali Linux against the Windows target using THC Hydra.
+
+The attack targeted the dedicated local test account `victem` using a predefined list of intentionally incorrect passwords.
+
+**Attack Configuration:**
+
+| Parameter | Value |
+|---|---|
+| Source | Kali Linux |
+| Target | Windows 10 |
+| Target IP | `192.168.216.131` |
+| Target Account | `victem` |
+| Protocol | RDP |
+| Attack Tool | THC Hydra |
+| Concurrent Tasks | 1 |
+| Password Attempts | 10 |
+
+**Execution Command:**
+
+```bash
+hydra -l victem -P passwords.txt -t 1 -V rdp://192.168.216.131
+```
+
+**Expected Outcome:**
+
+The simulation is expected to generate multiple failed authentication attempts, which should be recorded by Windows Security as Event ID `4625` and forwarded to Wazuh for detection and investigation.
+
+**Evidence:**
+
+<img width="1435" height="356" alt="image" src="https://github.com/user-attachments/assets/8f951031-8eb2-495f-b801-e5a54230115a" />
 
 
 ## 6. Logs Generated
