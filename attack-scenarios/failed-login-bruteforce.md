@@ -81,7 +81,7 @@ nmap -Pn -p 3389 192.168.216.131
 
 **Result:** TCP port `3389` was reported as `open`, confirming that the RDP port is accessible from Kali Linux.
 
-![image](https://github.com/user-attachments/assets/7faca641-83ef-4fa4-8b4a-9bc4e1e30b75)
+![image](../screenshots/VerifyRDPNetwork.png)
 
 ### 4.4 Verify RDP User Permissions
 
