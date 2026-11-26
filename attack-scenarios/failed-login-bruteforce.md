@@ -267,9 +267,30 @@ The simulation is expected to generate multiple failed authentication attempts, 
 <img width="1435" height="356" alt="image" src="https://github.com/user-attachments/assets/8f951031-8eb2-495f-b801-e5a54230115a" />
 
 
-## 6. Logs Generated
+## 6. Logs Generated:
 
-## 7. Detection Logic
+- Windows Security Log 	Event ID 4625 — Failed Logon for victem 	(10).
+<img width="701" height="470" alt="image" src="https://github.com/user-attachments/assets/1c837703-a2f5-495c-bac7-3d4650d34ad8" />
+
+- Wazuh Threat Hunting 	`authentication_failed` alert group (10)
+<img width="1904" height="481" alt="image" src="https://github.com/user-attachments/assets/67d19e39-4b25-4d26-9c6a-bf83c517b129" />
+
+- Wazuh dashboard 	Authentication failure counter (10)
+<img width="1532" height="887" alt="image" src="https://github.com/user-attachments/assets/e8c3f323-4251-490c-87c9-fd290a9380c0" />
+
+  
+## 7. Detection Logic:
+**Wazuh built-in rules fired automatically — no custom rule required.**
+
+- Alert group: `authentication_failed`, `windows_security`
+- Rule description: Logon Failure
+- Event ID matched: 4625
+- Target user: `victem`
+
+Verified by filtering Wazuh Threat Hunting with:
+```
+data.win.system.eventID: 4625
+```
 
 ## 8. Investigation Steps
 
