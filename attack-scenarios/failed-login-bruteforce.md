@@ -151,7 +151,7 @@ Hydra executed one RDP authentication attempt using the test account `victem` an
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/fbbd8d4a-e11e-4268-9983-46e712831f02)
+![image](../screenshots/RDPAuthenticationAttempt.png)
 
 #### 4.6.2 Verify the Windows Security Event
 
@@ -161,7 +161,7 @@ The Windows Security event log was inspected to verify whether the failed RDP au
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/9174f9ac-4f76-4f7c-a99b-6f91c52900d0)
+![image](../screenshots/WindowsSecurityEvent.png)
 
 #### 4.6.3 Verify Event Collection in Wazuh
 
@@ -181,9 +181,9 @@ The failed logon event (Event ID `4625`) was successfully located in the Wazuh D
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb)
+![image](../screenshotsWindowsSecurityEvent1.png)
 
-![image](https://github.com/user-attachments/assets/242f5e6c-b54f-4fa3-a838-e9f285763f99)
+![image](../screenshotsWindowsSecurityEvent1.png)
 
 In addition to verifying event collection, the Wazuh alert index
 (`wazuh-alerts-*`) was inspected to determine whether the failed
@@ -210,7 +210,7 @@ authentication patterns will be evaluated in the simulated attack.
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/82d90a4c-eba1-48af-80ff-4e0a2d4ae68f)
+![image](../screenshots/wazuhAlerts.png)
 
 ### 4.7 Verify Account Lockout Policy
 
@@ -230,7 +230,7 @@ This configuration allows the controlled brute-force simulation to proceed witho
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/b502326d-e7e1-460d-b37e-916aed80de69)
+![image](../screenshots/VerifyAccountLockoutPolicy.png)
 
 ## 5. Simulated Activity
 
@@ -265,19 +265,19 @@ The simulation is expected to generate multiple failed authentication attempts, 
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/8f951031-8eb2-495f-b801-e5a54230115a)
+![image](../screenshots/simulation.png)
 
 
 ## 6. Logs and Alerts Generated
 
 - **Windows Security Log:** 10 Event ID `4625` records for failed logons targeting `victem`.
-![image](https://github.com/user-attachments/assets/1c837703-a2f5-495c-bac7-3d4650d34ad8)
+![image](../screenshots/eventviewer.png)
 
 - **Wazuh Alerts:** 10 alerts associated with the `authentication_failed` group.
-![image](https://github.com/user-attachments/assets/67d19e39-4b25-4d26-9c6a-bf83c517b129)
+![image](../screenshots/wazuhalerts11.png)
 
 - **Wazuh Dashboard:** The authentication failure counter showed 10 events.
-![image](https://github.com/user-attachments/assets/e8c3f323-4251-490c-87c9-fd290a9380c0)
+![image](../screenshots/wazuhDashboard.png)
 
   
 ## 7. Detection Logic
@@ -396,7 +396,7 @@ The search results show 10 Windows Security Event ID `4625` events associated wi
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb)
+![image](../screenshots/evidence1.png)
 
 ### 9.2 Detailed Authentication Failure Event
 
@@ -414,7 +414,7 @@ The event contained the following indicators:
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/366e288c-a5c1-4aa0-b7e7-ea87695cdab8)
+![image](../screenshots/evidence2.png)
 
 ### 9.3 Brute Force Detection Alert
 
@@ -424,7 +424,7 @@ The alert was mapped to MITRE ATT&CK technique `T1110` (Brute Force), under the 
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/620798be-cee6-4556-b73b-2422c340eac1)
+![image](../screenshots/evidence3.png)
 
 ### 9.4 Successful Logon Verification
 
@@ -434,7 +434,7 @@ No matching successful logon events were found within the investigated period.
 
 **Evidence:**
 
-![image](https://github.com/user-attachments/assets/06d55f60-d469-4ebb-be80-aed37619f78d)
+![image](../screenshots/evidence4.png)
 
 ## 10. MITRE ATT&CK Mapping
 
