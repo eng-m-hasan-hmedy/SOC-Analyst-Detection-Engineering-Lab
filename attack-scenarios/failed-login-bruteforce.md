@@ -36,6 +36,14 @@ This scenario documents the detection process, the events and alerts generated, 
 Before launching the brute-force simulation, a series of validation checks were performed to ensure that the target Windows endpoint was properly configured to receive Remote Desktop Protocol (RDP) authentication attempts.
 
 ### 4.1 Verify the Target Account
+Created a test account on the Windows 10 VM (I not existed in step 4.1 above):
+
+```Windows 10 Powershell:
+
+net user victem pass123 /add
+
+```
+<img width="804" height="210" alt="image" src="https://github.com/user-attachments/assets/085f2e08-5c9c-4cd3-97af-8c2b9ec6be61" />
 
 The local account `victem` was verified using the Windows `net user` command to confirm that it exists and is active.
 
@@ -176,16 +184,29 @@ The failed logon event (Event ID `4625`) was successfully located in the Wazuh D
 
 <img width="956" height="820" alt="image" src="https://github.com/user-attachments/assets/242f5e6c-b54f-4fa3-a838-e9f285763f99" />
 
+### 4.7 Verify Account Lockout Policy
+
+The Windows account lockout policy was inspected to determine whether repeated failed authentication attempts could result in the test account being locked during the brute-force simulation.
+
+**Command:**
+
+```powershell
+net accounts
+```
+
+**Result:**
+
+The account lockout threshold was set to `Never`, indicating that the local account policy does not enforce automatic account lockout after repeated failed login attempts.
+
+This configuration allows the controlled brute-force simulation to proceed without triggering an automatic account lockout under the current local policy.
+
+**Evidence:**
+
+<img width="596" height="236" alt="image" src="https://github.com/user-attachments/assets/b502326d-e7e1-460d-b37e-916aed80de69" />
+
 ## 5. Simulated Activity
 
-Created a test account on the Windows 10 VM (I not existed in step 4.1 above):
 
-```Windows 10 Powershell:
-
-net user victem pass123 /add
-
-```
-<img width="804" height="210" alt="image" src="https://github.com/user-attachments/assets/085f2e08-5c9c-4cd3-97af-8c2b9ec6be61" />
 
 ## 6. Logs Generated
 
