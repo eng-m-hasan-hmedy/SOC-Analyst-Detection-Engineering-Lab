@@ -115,7 +115,7 @@ hydra -V
 
 **Result:** THC Hydra version `9.6` was successfully identified.
 
-![image](https://github.com/user-attachments/assets/aee6bd0e-9b98-4c7e-ad7d-662cb1ce16c0)
+![image](../screenshots/VerifyHydraInstallation.png)
 
 
 ### 4.6 Baseline Detection Verification
