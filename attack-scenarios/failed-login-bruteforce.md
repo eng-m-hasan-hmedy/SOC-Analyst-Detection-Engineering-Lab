@@ -30,6 +30,8 @@ This scenario documents the detection process, the events and alerts generated, 
 | Detection Platform | Wazuh (agent active and reporting to `192.168.216.130`) |
 | Network Configuration | Host-only network (isolated from external networks) |
 
+**Telemetry Scope:** Sysmon was installed on the Windows endpoint as part of the lab setup. However, the detection and investigation documented in this scenario are based on Windows Security Event ID `4625` and Wazuh built-in rules. No Sysmon event is presented as detection evidence in this scenario.
+
 ## 4. Pre-Attack Validation
 
 Before launching the brute-force simulation, a series of validation checks were performed to ensure that the target Windows endpoint was properly configured to receive Remote Desktop Protocol (RDP) authentication attempts.
@@ -118,7 +120,7 @@ hydra -V
 
 ### 4.6 Baseline Detection Verification
 
-Before launching the full brute-force simulation, a single failed RDP authentication attempt will be performed to establish a detection baseline.
+Before launching the full brute-force simulation, a single failed RDP authentication attempt was performed to establish a detection baseline.
 
 The purpose of this test is to verify that:
 
@@ -539,6 +541,6 @@ It also highlighted that an alert alone is not sufficient to confirm an incident
 
 ### Final Outcome
 
-The lab successfully demonstrated the end-to-end detection and investigation of a simulated RDP brute-force attempt against a Windows endpoint using Wazuh and Windows Security Event Logs..
+The lab successfully demonstrated the end-to-end detection and investigation of a simulated RDP brute-force attempt against a Windows endpoint using Wazuh and Windows Security Event Logs.
 
 The scenario is completed and documented, with evidence supporting the detection, investigation, and analyst verdict.
