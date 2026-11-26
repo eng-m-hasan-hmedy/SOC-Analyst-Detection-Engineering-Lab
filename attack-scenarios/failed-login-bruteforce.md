@@ -44,7 +44,7 @@ A dedicated local test account named `victem` was created on the Windows 10 targ
 net user victem pass123 /add
 
 ```
-<img width="804" height="210" alt="image" src="https://github.com/user-attachments/assets/085f2e08-5c9c-4cd3-97af-8c2b9ec6be61" />
+![image](https://github.com/user-attachments/assets/085f2e08-5c9c-4cd3-97af-8c2b9ec6be61)
 
 The local account `victem` was verified using the Windows `net user` command to confirm that it exists and is active.
 
@@ -55,7 +55,7 @@ net user victem
 
 **Result:** The account was found and confirmed to be active.
 
-<img width="450" height="354" alt="image" src="https://github.com/user-attachments/assets/5f06725b-0eb0-4742-a5bc-5893c76913ed" />
+![image](https://github.com/user-attachments/assets/5f06725b-0eb0-4742-a5bc-5893c76913ed)
 
 ### 4.2 Verify RDP Configuration
 
@@ -68,7 +68,7 @@ Get-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name 
 
 **Result:** The value was `0`, confirming that RDP connections are enabled.
 
-<img width="965" height="167" alt="image" src="https://github.com/user-attachments/assets/0b45e295-22c5-4cff-a5c1-c602d3b9b708" />
+![image](https://github.com/user-attachments/assets/0b45e295-22c5-4cff-a5c1-c602d3b9b708)
 
 ### 4.3 Verify RDP Network Accessibility
 
@@ -81,7 +81,7 @@ nmap -Pn -p 3389 192.168.216.131
 
 **Result:** TCP port `3389` was reported as `open`, confirming that the RDP port is accessible from Kali Linux.
 
-<img width="647" height="251" alt="image" src="https://github.com/user-attachments/assets/7faca641-83ef-4fa4-8b4a-9bc4e1e30b75" />
+![image](https://github.com/user-attachments/assets/7faca641-83ef-4fa4-8b4a-9bc4e1e30b75)
 
 ### 4.4 Verify RDP User Permissions
 
@@ -102,7 +102,7 @@ Add-LocalGroupMember -Group "Remote Desktop Users" -Member "victem"
 
 The group membership was then verified to confirm that the account had been added successfully.
 
-<img width="593" height="83" alt="image" src="https://github.com/user-attachments/assets/4e57787c-448a-4d1f-9f16-1205c50a7929" />
+![image](https://github.com/user-attachments/assets/4e57787c-448a-4d1f-9f16-1205c50a7929)
 
 ### 4.5 Verify Hydra Installation
 
@@ -115,7 +115,7 @@ hydra -V
 
 **Result:** THC Hydra version `9.6` was successfully identified.
 
-<img width="665" height="223" alt="image" src="https://github.com/user-attachments/assets/aee6bd0e-9b98-4c7e-ad7d-662cb1ce16c0" />
+![image](https://github.com/user-attachments/assets/aee6bd0e-9b98-4c7e-ad7d-662cb1ce16c0)
 
 
 ### 4.6 Baseline Detection Verification
@@ -151,7 +151,7 @@ Hydra executed one RDP authentication attempt using the test account `victem` an
 
 **Evidence:**
 
-<img width="1434" height="317" alt="image" src="https://github.com/user-attachments/assets/fbbd8d4a-e11e-4268-9983-46e712831f02" />
+![image](https://github.com/user-attachments/assets/fbbd8d4a-e11e-4268-9983-46e712831f02)
 
 #### 4.6.2 Verify the Windows Security Event
 
@@ -161,7 +161,7 @@ The Windows Security event log was inspected to verify whether the failed RDP au
 
 **Evidence:**
 
-<img width="749" height="641" alt="image" src="https://github.com/user-attachments/assets/9174f9ac-4f76-4f7c-a99b-6f91c52900d0" />
+![image](https://github.com/user-attachments/assets/9174f9ac-4f76-4f7c-a99b-6f91c52900d0)
 
 #### 4.6.3 Verify Event Collection in Wazuh
 
@@ -181,9 +181,9 @@ The failed logon event (Event ID `4625`) was successfully located in the Wazuh D
 
 **Evidence:**
 
-<img width="1917" height="753" alt="image" src="https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb" />
+![image](https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb)
 
-<img width="956" height="820" alt="image" src="https://github.com/user-attachments/assets/242f5e6c-b54f-4fa3-a838-e9f285763f99" />
+![image](https://github.com/user-attachments/assets/242f5e6c-b54f-4fa3-a838-e9f285763f99)
 
 In addition to verifying event collection, the Wazuh alert index
 (`wazuh-alerts-*`) was inspected to determine whether the failed
@@ -210,7 +210,7 @@ authentication patterns will be evaluated in the simulated attack.
 
 **Evidence:**
 
-<img width="1898" height="894" alt="image" src="https://github.com/user-attachments/assets/82d90a4c-eba1-48af-80ff-4e0a2d4ae68f" />
+![image](https://github.com/user-attachments/assets/82d90a4c-eba1-48af-80ff-4e0a2d4ae68f)
 
 ### 4.7 Verify Account Lockout Policy
 
@@ -230,7 +230,7 @@ This configuration allows the controlled brute-force simulation to proceed witho
 
 **Evidence:**
 
-<img width="596" height="236" alt="image" src="https://github.com/user-attachments/assets/b502326d-e7e1-460d-b37e-916aed80de69" />
+![image](https://github.com/user-attachments/assets/b502326d-e7e1-460d-b37e-916aed80de69)
 
 ## 5. Simulated Activity
 
@@ -265,19 +265,19 @@ The simulation is expected to generate multiple failed authentication attempts, 
 
 **Evidence:**
 
-<img width="1435" height="356" alt="image" src="https://github.com/user-attachments/assets/8f951031-8eb2-495f-b801-e5a54230115a" />
+![image](https://github.com/user-attachments/assets/8f951031-8eb2-495f-b801-e5a54230115a)
 
 
 ## 6. Logs and Alerts Generated
 
 - **Windows Security Log:** 10 Event ID `4625` records for failed logons targeting `victem`.
-<img width="701" height="470" alt="image" src="https://github.com/user-attachments/assets/1c837703-a2f5-495c-bac7-3d4650d34ad8" />
+![image](https://github.com/user-attachments/assets/1c837703-a2f5-495c-bac7-3d4650d34ad8)
 
 - **Wazuh Alerts:** 10 alerts associated with the `authentication_failed` group.
-<img width="1904" height="481" alt="image" src="https://github.com/user-attachments/assets/67d19e39-4b25-4d26-9c6a-bf83c517b129" />
+![image](https://github.com/user-attachments/assets/67d19e39-4b25-4d26-9c6a-bf83c517b129)
 
 - **Wazuh Dashboard:** The authentication failure counter showed 10 events.
-<img width="1532" height="887" alt="image" src="https://github.com/user-attachments/assets/e8c3f323-4251-490c-87c9-fd290a9380c0" />
+![image](https://github.com/user-attachments/assets/e8c3f323-4251-490c-87c9-fd290a9380c0)
 
   
 ## 7. Detection Logic
@@ -396,7 +396,7 @@ The search results show 10 Windows Security Event ID `4625` events associated wi
 
 **Evidence:**
 
-<img width="1917" height="753" alt="image" src="https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb" />
+![image](https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb)
 
 ### 9.2 Detailed Authentication Failure Event
 
@@ -414,7 +414,7 @@ The event contained the following indicators:
 
 **Evidence:**
 
-<img width="701" height="606" alt="image" src="https://github.com/user-attachments/assets/366e288c-a5c1-4aa0-b7e7-ea87695cdab8" />
+![image](https://github.com/user-attachments/assets/366e288c-a5c1-4aa0-b7e7-ea87695cdab8)
 
 ### 9.3 Brute Force Detection Alert
 
@@ -424,7 +424,7 @@ The alert was mapped to MITRE ATT&CK technique `T1110` (Brute Force), under the 
 
 **Evidence:**
 
-<img width="975" height="473" alt="image" src="https://github.com/user-attachments/assets/620798be-cee6-4556-b73b-2422c340eac1" />
+![image](https://github.com/user-attachments/assets/620798be-cee6-4556-b73b-2422c340eac1)
 
 ### 9.4 Successful Logon Verification
 
@@ -434,7 +434,7 @@ No matching successful logon events were found within the investigated period.
 
 **Evidence:**
 
-<img width="1417" height="318" alt="image" src="https://github.com/user-attachments/assets/06d55f60-d469-4ebb-be80-aed37619f78d" />
+![image](https://github.com/user-attachments/assets/06d55f60-d469-4ebb-be80-aed37619f78d)
 
 ## 10. MITRE ATT&CK Mapping
 
