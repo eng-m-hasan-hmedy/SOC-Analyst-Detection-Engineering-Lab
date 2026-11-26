@@ -102,7 +102,7 @@ Add-LocalGroupMember -Group "Remote Desktop Users" -Member "victem"
 
 The group membership was then verified to confirm that the account had been added successfully.
 
-![image](https://github.com/user-attachments/assets/4e57787c-448a-4d1f-9f16-1205c50a7929)
+![image](../screenshots/VerifyRDPUserPermissions.png)
 
 ### 4.5 Verify Hydra Installation
 
