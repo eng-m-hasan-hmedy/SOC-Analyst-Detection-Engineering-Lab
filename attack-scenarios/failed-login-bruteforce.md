@@ -1,5 +1,4 @@
-تمام # Failed Login / Brute Force Detection
-
+# Failed Login / Brute Force Detection
 ## 1. Scenario Overview:
 In this scenario, a brute-force attack was simulated by repeatedly attempting to authenticate to a Windows desktop through the Remote Desktop Protocol (RDP).
 
@@ -294,7 +293,142 @@ data.win.system.eventID: 4625
 
 ## 8. Investigation Steps
 
+### 8.1 Alert Validation
+
+Reviewed the alerts generated in Wazuh Dashboard using the `wazuh-alerts-*` index and filtered Windows Security Event ID `4625`.
+
+The investigation identified 10 failed logon events associated with the simulated attack.
+
+The events were collected from the monitored endpoint:
+
+- **Agent:** `Windows-Victim`
+- **Agent IP:** `192.168.216.131`
+- **Target Account:** `victem`
+- **Source IP:** `192.168.216.133`
+
+### 8.2 Source Attribution
+
+Analyzed the authentication event fields to identify the origin of the failed logon attempts.
+
+The collected events consistently showed:
+
+- **Source IP:** `192.168.216.133`
+- **Workstation Name:** `kali`
+- **Authentication Package:** `NTLM`
+- **Logon Type:** `3` (Network Logon)
+
+These indicators matched the Kali Linux attack machine used during the simulation.
+
+### 8.3 Failure Analysis
+
+Reviewed the Windows authentication failure details:
+
+- **Event ID:** `4625`
+- **Status:** `0xC000006D`
+- **SubStatus:** `0xC000006A`
+- **Failure Reason:** Unknown user name or bad password.
+
+The SubStatus value `0xC000006A` indicates an incorrect password.
+
+### 8.4 Brute Force Detection Verification
+
+During the investigation, Wazuh generated two relevant detection types:
+
+| Rule ID | Description | Level |
+|---|---|---|
+| `60122` | Logon Failure - Unknown user or bad password | 5 |
+| `60204` | Multiple Windows Logon Failures | 10 |
+
+Rule `60122` identified individual authentication failures, while Rule `60204` detected the repeated failures and generated a higher-severity alert.
+
+The Rule `60204` alert included:
+
+- **Frequency:** `8`
+- **MITRE ATT&CK Technique:** `T1110 - Brute Force`
+- **MITRE Tactic:** `Credential Access`
+
+This confirms that Wazuh successfully detected the simulated brute-force activity.
+
+### 8.5 Successful Logon Verification
+
+Searched for Windows Security Event ID `4624` associated with the target account `victem` within the attack timeframe.
+
+No matching successful logon events were found during the investigated period.
+
+### 8.6 Timeline Analysis
+
+The 10 failed authentication events occurred within the following timeframe:
+
+- **First observed attempt:** `Nov 26, 2026 @ 20:16:57`
+- **Last observed attempt:** `Nov 26, 2026 @ 20:17:16`
+- **Total observed events:** `10`
+- **Approximate duration:** `19 seconds`
+
+The repeated attempts originated from the same source IP and targeted the same account.
+
+### 8.7 Analyst Verdict
+
+**Classification:** True Positive - Brute Force Activity
+
+The investigation confirmed that the simulated attack generated repeated failed network authentication attempts against the `victem` account.
+
+Wazuh successfully collected the Windows Security events, identified individual authentication failures, and generated a Level 10 alert through Rule `60204`, mapped to MITRE ATT&CK technique `T1110 - Brute Force`.
+
+No matching successful logon event was identified within the investigated timeframe.
+
+**Investigation Result:** The simulated brute-force activity was successfully detected and investigated.
+
 ## 9. Evidence / Screenshots
+
+This section presents the key evidence collected during the investigation to support the detection findings and analyst verdict.
+
+### 9.1 Failed Logon Events Overview
+
+The Wazuh Dashboard was used to review the failed authentication events generated during the simulation.
+
+The search results show 10 Windows Security Event ID `4625` events associated with the target account `victem`.
+
+**Evidence:**
+
+<img width="1917" height="753" alt="image" src="https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb" />
+
+### 9.2 Detailed Authentication Failure Event
+
+A representative Event ID `4625` alert was inspected to examine the authentication failure details and identify the source of the activity.
+
+The event contained the following indicators:
+
+- **Target Account:** `victem`
+- **Source IP:** `192.168.216.133`
+- **Source Workstation:** `kali`
+- **Logon Type:** `3` (Network Logon)
+- **Authentication Package:** `NTLM`
+- **Status:** `0xC000006D`
+- **SubStatus:** `0xC000006A` (Incorrect Password)
+
+**Evidence:**
+
+<img width="701" height="606" alt="image" src="https://github.com/user-attachments/assets/366e288c-a5c1-4aa0-b7e7-ea87695cdab8" />
+
+### 9.3 Brute Force Detection Alert
+
+Wazuh generated a Level 10 alert through built-in Rule `60204`, identifying multiple Windows logon failures.
+
+The alert was mapped to MITRE ATT&CK technique `T1110` (Brute Force), under the Credential Access tactic.
+
+**Evidence:**
+
+<img width="975" height="473" alt="image" src="https://github.com/user-attachments/assets/620798be-cee6-4556-b73b-2422c340eac1" />
+
+### 9.4 Successful Logon Verification
+
+To check whether the simulated activity resulted in a successful authentication, the Wazuh Dashboard was queried for Windows Security Event ID `4624` associated with the target account `victem` during the investigation timeframe.
+
+No matching successful logon events were found within the investigated period.
+
+**Evidence:**
+
+<img width="1417" height="318" alt="image" src="https://github.com/user-attachments/assets/06d55f60-d469-4ebb-be80-aed37619f78d" />
 
 ## 10. MITRE ATT&CK Mapping
 
