@@ -27,4 +27,4 @@ The workflow provides a high-level overview of the alert lifecycle, from initial
 
 ## Scope
 
-This workflow represents the general detection and investigation process implemented in the lab. Detailed detection scenarios, investigation procedures, and incident-specific findings will be documented separately as the lab develops.
+This workflow outlines the intended detection and investigation process for the SOC lab. Detailed detection scenarios, investigation procedures, and incident-specific findings will be documented as the lab develops.
