@@ -184,6 +184,33 @@ The failed logon event (Event ID `4625`) was successfully located in the Wazuh D
 
 <img width="956" height="820" alt="image" src="https://github.com/user-attachments/assets/242f5e6c-b54f-4fa3-a838-e9f285763f99" />
 
+In addition to verifying event collection, the Wazuh alert index
+(`wazuh-alerts-*`) was inspected to determine whether the failed
+authentication event generated a security alert.
+
+**Result:**
+
+The Event ID `4625` record was successfully located in
+`wazuh-alerts-*`, confirming that Wazuh processed the failed
+authentication event and generated an alert.
+
+The alert contained the following information:
+
+- Target Account: `victem`
+- Source IP: `192.168.216.133`
+- Source Workstation: `kali`
+- Authentication Package: `NTLM`
+- Event ID: `4625`
+- Failure SubStatus: `0xc000006a`
+
+This confirms that Wazuh can generate an alert for an individual
+failed authentication attempt. Detection of repeated failed
+authentication patterns will be evaluated in the simulated attack.
+
+**Evidence:**
+
+<img width="1898" height="894" alt="image" src="https://github.com/user-attachments/assets/82d90a4c-eba1-48af-80ff-4e0a2d4ae68f" />
+
 ### 4.7 Verify Account Lockout Policy
 
 The Windows account lockout policy was inspected to determine whether repeated failed authentication attempts could result in the test account being locked during the brute-force simulation.
