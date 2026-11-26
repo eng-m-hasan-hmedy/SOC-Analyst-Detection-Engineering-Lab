@@ -44,7 +44,7 @@ A dedicated local test account named `victem` was created on the Windows 10 targ
 net user victem pass123 /add
 
 ```
-![image](https://github.com/user-attachments/assets/085f2e08-5c9c-4cd3-97af-8c2b9ec6be61)
+![image](../CreateNewUserorTest.png)
 
 The local account `victem` was verified using the Windows `net user` command to confirm that it exists and is active.
 
