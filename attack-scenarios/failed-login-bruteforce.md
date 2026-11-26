@@ -1,0 +1,204 @@
+تمام # Failed Login / Brute Force Detection
+
+## 1. Scenario Overview:
+In this scenario, a brute-force attack was simulated by repeatedly attempting to authenticate to a Windows desktop through the Remote Desktop Protocol (RDP).
+
+The attack was launched from a Kali Linux machine using THC Hydra, a tool designed to perform automated login attempts. The objective was to generate multiple failed authentication events and evaluate how Wazuh detects and reports this activity.
+
+This scenario documents the detection process, the events and alerts generated, the evidence collected, and the investigation workflow used to assess the activity.
+
+---
+
+## 2. Objective
+
+- Simulate a brute-force attack against a Windows endpoint using RDP and THC Hydra from Kali Linux.
+
+- Verify that failed logon attempts (Windows Event ID 4625) are successfully captured and detected by Wazuh.
+
+- Investigate the generated alerts and verify that no successful logon (Event ID 4624) occurred following the failed attempts.
+
+- Document the complete detection, alert triage, and investigation process.
+  
+
+## 3. Lab Environment
+
+| Component | Detail |
+|---|---|
+| Target Endpoint | Windows 10 — `192.168.216.131` |
+| Target Account | `victem` (local account created specifically for this scenario) |
+| Attack Machine | Kali Linux |
+| Attack Method | RDP brute-force attack using THC Hydra |
+| Detection Platform | Wazuh (agent active and reporting to `192.168.216.130`) |
+| Network Configuration | Host-only network (isolated from external networks) |
+
+## 4. Pre-Attack Validation
+
+Before launching the brute-force simulation, a series of validation checks were performed to ensure that the target Windows endpoint was properly configured to receive Remote Desktop Protocol (RDP) authentication attempts.
+
+### 4.1 Verify the Target Account
+
+The local account `victem` was verified using the Windows `net user` command to confirm that it exists and is active.
+
+**Command:**
+```powershell
+net user victem
+```
+
+**Result:** The account was found and confirmed to be active.
+
+<img width="450" height="354" alt="image" src="https://github.com/user-attachments/assets/5f06725b-0eb0-4742-a5bc-5893c76913ed" />
+
+### 4.2 Verify RDP Configuration
+
+The Windows Registry was checked to confirm that Remote Desktop connections are enabled.
+
+**Command:**
+```powershell
+Get-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections
+```
+
+**Result:** The value was `0`, confirming that RDP connections are enabled.
+
+<img width="965" height="167" alt="image" src="https://github.com/user-attachments/assets/0b45e295-22c5-4cff-a5c1-c602d3b9b708" />
+
+### 4.3 Verify RDP Network Accessibility
+
+The RDP service port was tested remotely from the Kali Linux attack machine to confirm that the Windows endpoint was reachable over the lab network.
+
+**Command (Kali Linux):**
+```bash
+nmap -Pn -p 3389 192.168.216.131
+```
+
+**Result:** TCP port `3389` was reported as `open`, confirming that the RDP port is accessible from Kali Linux.
+
+<img width="647" height="251" alt="image" src="https://github.com/user-attachments/assets/7faca641-83ef-4fa4-8b4a-9bc4e1e30b75" />
+
+### 4.4 Verify RDP User Permissions
+
+The local group memberships were inspected to determine whether the test account had permission to access the target through Remote Desktop.
+
+**Commands:**
+```powershell
+Get-LocalGroupMember "Remote Desktop Users"
+Get-LocalGroupMember "Administrators"
+```
+
+**Result:** The `victem` account was not initially a member of either group. It was therefore added to the `Remote Desktop Users` group without granting administrative privileges.
+
+**Command:**
+```powershell
+Add-LocalGroupMember -Group "Remote Desktop Users" -Member "victem"
+```
+
+The group membership was then verified to confirm that the account had been added successfully.
+
+<img width="593" height="83" alt="image" src="https://github.com/user-attachments/assets/4e57787c-448a-4d1f-9f16-1205c50a7929" />
+
+### 4.5 Verify Hydra Installation
+
+Before executing the attack, the Hydra installation on the Kali Linux machine was verified to ensure that the tool was available and ready for use.
+
+**Command:**
+```bash
+hydra -V
+```
+
+**Result:** THC Hydra version `9.6` was successfully identified.
+
+<img width="665" height="223" alt="image" src="https://github.com/user-attachments/assets/aee6bd0e-9b98-4c7e-ad7d-662cb1ce16c0" />
+
+
+### 4.6 Baseline Detection Verification
+
+Before launching the full brute-force simulation, a single failed RDP authentication attempt will be performed to establish a detection baseline.
+
+The purpose of this test is to verify that:
+
+- Windows Security successfully records the failed authentication attempt as Event ID `4625`.
+- The event is collected and forwarded by the Wazuh agent.
+- Wazuh processes the event and determines whether it generates an alert.
+- Any successful logon events (Event ID `4624`) can be identified during the investigation.
+
+The collected Windows events will be compared with the alerts generated by Wazuh to evaluate the actual detection coverage.
+
+**Note:** A Windows Security event does not necessarily result in a separate Wazuh alert. Event collection and alert generation will therefore be evaluated independently.
+
+#### 4.6.1 Generate a Failed RDP Login Attempt
+
+A single failed RDP authentication attempt was initiated from the Kali Linux attack machine against the Windows 10 target using THC Hydra.
+
+**Command:**
+
+```bash
+hydra -l victem -p 'WrongTestPassword!' -t 1 -V rdp://192.168.216.131
+```
+
+**Result:**
+
+Hydra executed one RDP authentication attempt using the test account `victem` and an intentionally incorrect password. The attempt did not identify valid credentials, as indicated by the result:
+
+`1 of 1 target completed, 0 valid password found`
+
+**Evidence:**
+
+<img width="1434" height="317" alt="image" src="https://github.com/user-attachments/assets/fbbd8d4a-e11e-4268-9983-46e712831f02" />
+
+#### 4.6.2 Verify the Windows Security Event
+
+The Windows Security event log was inspected to verify whether the failed RDP authentication attempt was recorded successfully.
+
+**Event ID:** 4625 — An account failed to log on.
+
+**Evidence:**
+
+<img width="749" height="641" alt="image" src="https://github.com/user-attachments/assets/9174f9ac-4f76-4f7c-a99b-6f91c52900d0" />
+
+#### 4.6.3 Verify Event Collection in Wazuh
+
+After confirming that Windows recorded the failed authentication attempt as Event ID `4625`, the Wazuh Dashboard was inspected to verify that the corresponding event was successfully collected and indexed.
+
+The event was located using the following search query:
+
+**Search Query:**
+
+```text
+data.win.system.eventID: 4625
+```
+
+**Result:**
+
+The failed logon event (Event ID `4625`) was successfully located in the Wazuh Dashboard. This confirms that the Windows Security event was collected and made available for investigation in Wazuh.
+
+**Evidence:**
+
+<img width="1917" height="753" alt="image" src="https://github.com/user-attachments/assets/66592e05-c9cf-433f-8547-42394f5f99bb" />
+
+<img width="956" height="820" alt="image" src="https://github.com/user-attachments/assets/242f5e6c-b54f-4fa3-a838-e9f285763f99" />
+
+## 5. Simulated Activity
+
+Created a test account on the Windows 10 VM (I not existed in step 4.1 above):
+
+```Windows 10 Powershell:
+
+net user victem pass123 /add
+
+```
+<img width="804" height="210" alt="image" src="https://github.com/user-attachments/assets/085f2e08-5c9c-4cd3-97af-8c2b9ec6be61" />
+
+## 6. Logs Generated
+
+## 7. Detection Logic
+
+## 8. Investigation Steps
+
+## 9. Evidence / Screenshots
+
+## 10. MITRE ATT&CK Mapping
+
+## 11. Response / Remediation
+
+## 12. Lessons Learned
+
+## 13. Status
