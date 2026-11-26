@@ -68,7 +68,7 @@ Get-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name 
 
 **Result:** The value was `0`, confirming that RDP connections are enabled.
 
-![image](https://github.com/user-attachments/assets/0b45e295-22c5-4cff-a5c1-c602d3b9b708)
+![image](../screenshots/VerifyRDPConfiguration.png)
 
 ### 4.3 Verify RDP Network Accessibility
 
