@@ -36,7 +36,7 @@ This scenario documents the detection process, the events and alerts generated, 
 Before launching the brute-force simulation, a series of validation checks were performed to ensure that the target Windows endpoint was properly configured to receive Remote Desktop Protocol (RDP) authentication attempts.
 
 ### 4.1 Verify the Target Account
-Created a test account on the Windows 10 VM (I not existed in step 4.1 above):
+A dedicated local test account named `victem` was created on the Windows 10 target specifically for this scenario.
 
 ```Windows 10 Powershell:
 
