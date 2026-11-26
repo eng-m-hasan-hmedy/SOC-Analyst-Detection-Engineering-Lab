@@ -55,7 +55,7 @@ net user victem
 
 **Result:** The account was found and confirmed to be active.
 
-![image](https://github.com/user-attachments/assets/5f06725b-0eb0-4742-a5bc-5893c76913ed)
+![image](../screenshots/VerifyTargetAccount.png)
 
 ### 4.2 Verify RDP Configuration
 
