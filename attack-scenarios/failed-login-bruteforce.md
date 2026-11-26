@@ -539,6 +539,6 @@ It also highlighted that an alert alone is not sufficient to confirm an incident
 
 ### Final Outcome
 
-The lab successfully demonstrated the end-to-end detection and investigation of a simulated RDP brute-force attempt against a Windows endpoint using Wazuh and Sysmon-independent Windows Security Event Logging.
+The lab successfully demonstrated the end-to-end detection and investigation of a simulated RDP brute-force attempt against a Windows endpoint using Wazuh and Windows Security Event Logs..
 
 The scenario is completed and documented, with evidence supporting the detection, investigation, and analyst verdict.
