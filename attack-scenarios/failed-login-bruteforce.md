@@ -181,9 +181,9 @@ The failed logon event (Event ID `4625`) was successfully located in the Wazuh D
 
 **Evidence:**
 
-![image](../screenshots/WindowsSecurityEvent1.png)
-
 ![image](../screenshots/WindowsSecurityEvent2.png)
+
+![image](../screenshots/WindowsSecurityEvent1.png)
 
 In addition to verifying event collection, the Wazuh alert index
 (`wazuh-alerts-*`) was inspected to determine whether the failed
