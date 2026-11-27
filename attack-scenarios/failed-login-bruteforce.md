@@ -426,9 +426,34 @@ Wazuh generated a Level 10 alert through built-in Rule `60204`, identifying mult
 
 The alert was mapped to MITRE ATT&CK technique `T1110` (Brute Force), under the Credential Access tactic.
 
-**Evidence:**
+**Alert Details:**
 
-![image](../screenshots/evidence3.png)
+| Field | Value |
+|---|---|
+| Rule ID | `60204` |
+| Rule Description | Multiple Windows Logon Failures |
+| Rule Level | `10` |
+| Frequency | `8` |
+| MITRE ATT&CK Technique | `T1110 - Brute Force` |
+| MITRE ATT&CK Tactic | Credential Access |
+| Windows Event ID | `4625` |
+| Target Account | `victem` |
+| Source IP Address | `192.168.216.133` |
+| Source Workstation | `kali` |
+| Target Agent | `Windows-Victim` |
+| Target Agent IP | `192.168.216.131` |
+| Logon Type | `3` (Network Logon) |
+| Authentication Package | `NTLM` |
+| Status | `0xC000006D` |
+| SubStatus | `0xC000006A` (Incorrect Password) |
+
+**Alert Analysis:**
+
+The alert was generated after repeated failed Windows logon events originating from the Kali Linux machine. The source IP address `192.168.216.133` was used by Wazuh's correlation logic to identify the repeated activity. The investigation identified `victem` as the targeted account.
+
+The frequency value `8` is the frequency reported in the Rule `60204` alert; it should not be interpreted as the total number of failed attempts in the complete simulation. Across the scenario, 10 failed authentication events were observed: 9 individual alerts from Rule `60122` and one correlated alert from Rule `60204`.
+
+The Windows status and substatus values indicate a failed authentication caused by an incorrect password. No successful logon was identified within the investigated timeframe.
 
 ### 9.4 Successful Logon Verification
 
