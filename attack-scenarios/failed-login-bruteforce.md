@@ -41,7 +41,7 @@ A dedicated local test account named `victem` was created on the Windows 10 targ
 
 ```Windows 10 Powershell:
 
-net user victem pass123 /add
+net user victem <password> /add
 
 ```
 ![image](../screenshots/CreateNewUserorTest.png)
@@ -270,10 +270,10 @@ The simulation is expected to generate multiple failed authentication attempts, 
 
 ## 6. Logs and Alerts Generated
 
-- **Windows Security Log:** 10 Event ID `4625` records for failed logons targeting `victem`.
+- **Windows Security Events:** 10 Event ID `4625` records for failed logons targeting `victem`.
 ![image](../screenshots/eventviewer.png)
 
-- **Wazuh Alerts:** 10 alerts associated with the `authentication_failed` group.
+- **Wazuh Alerts:** 10 alerts were generated in total: 9 individual failed-logon alerts from Rule `60122` and 1 multiple-logon-failures alert from Rule `60204`.
 ![image](../screenshots/wazuhalerts11.png)
 
 - **Wazuh Dashboard:** The authentication failure counter showed 10 events.
@@ -289,7 +289,9 @@ The detection relied on **Wazuh built-in rules**; no custom detection rule was c
 | `60122` | Logon Failure - Unknown user or bad password | 5 | Identifies an individual failed logon. |
 | `60204` | Multiple Windows Logon Failures | 10 | Identifies repeated Windows logon failures. |
 
-Both rules processed Windows Security Event ID `4625`. Rule `60204` generated the higher-severity alert and included the MITRE ATT&CK mapping `T1110 - Brute Force`.
+Both rules processed Windows Security Event ID `4625`. In this simulation, Rule `60122` generated 9 individual failed-logon alerts. The 10th failed-logon event also satisfied the correlation conditions for Rule `60204`, which generated one higher-severity multiple-logon-failures alert and included the MITRE ATT&CK mapping `T1110 - Brute Force`.
+
+Rule `60204` correlates repeated failed logon events using the source IP address. Therefore, the repeated activity from `192.168.216.133` was the basis for the correlation, while `victem` was the targeted account identified during the investigation.
 
 The relevant events were reviewed in the Wazuh Dashboard using the following query:
 
@@ -303,7 +305,7 @@ data.win.system.eventID: 4625
 
 Reviewed the alerts generated in Wazuh Dashboard using the `wazuh-alerts-*` index and filtered Windows Security Event ID `4625`.
 
-The investigation identified 10 failed logon events associated with the simulated attack.
+The investigation identified 10 failed logon events associated with the simulated attack: 9 generated individual alerts through Rule `60122`, while the 10th event also triggered the correlated alert from Rule `60204`.
 
 The events were collected from the monitored endpoint:
 
@@ -345,7 +347,9 @@ During the investigation, Wazuh generated two relevant detection types:
 | `60122` | Logon Failure - Unknown user or bad password | 5 |
 | `60204` | Multiple Windows Logon Failures | 10 |
 
-Rule `60122` identified individual authentication failures, while Rule `60204` detected the repeated failures and generated a higher-severity alert.
+Rule `60122` generated 9 individual alerts for failed authentication events. The 10th event also met the correlation conditions for Rule `60204`, which generated one higher-severity alert for multiple Windows logon failures.
+
+Rule `60204` correlates repeated failed logon events using the source IP address. In this simulation, the repeated events originated from `192.168.216.133`, while the investigation identified `victem` as the targeted account.
 
 The Rule `60204` alert included:
 
