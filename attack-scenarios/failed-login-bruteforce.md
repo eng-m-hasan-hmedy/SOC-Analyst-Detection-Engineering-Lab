@@ -219,7 +219,7 @@ The Windows account lockout policy was inspected to determine whether repeated f
 **Command:**
 
 ```powershell
-net accounts
+auditpol /get /subcategory:"Logon"
 ```
 
 **Result:**
