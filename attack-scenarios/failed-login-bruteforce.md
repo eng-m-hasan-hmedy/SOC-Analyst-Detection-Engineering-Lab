@@ -274,10 +274,10 @@ The simulation is expected to generate multiple failed authentication attempts, 
 ![image](../screenshots/eventviewer.png)
 
 - **Wazuh Alerts:** 10 alerts were generated in total: 9 individual failed-logon alerts from Rule `60122` and 1 multiple-logon-failures alert from Rule `60204`.
-![image](../screenshots/wazuhalerts11.png)
+![image](../screenshots/wazuhDashboard.png)
 
 - **Wazuh Dashboard:** The authentication failure counter showed 10 events.
-![image](../screenshots/wazuhDashboard.png)
+![image](../screenshots/wazuhalerts11.png)
 
   
 ## 7. Detection Logic
