@@ -62,7 +62,7 @@ Windows Event ID 4720 recorded the creation of the new local account.
 
 Wazuh generated a Level 8 alert using built-in rule 60109.
 
-![Target account](../screenshots/abAdminCreation.png)
+![Target account](../screenshots/WazuhAccountCreationDetection.png)
 
 ### 4.2 Administrator Group Modification
 
@@ -79,7 +79,7 @@ Wazuh generated a Level 8 alert using built-in rule 60109.
 Windows Event ID 4732 recorded the addition of a member to a security-enabled local group.
 
 Wazuh generated a Level 12 alert using built-in rule 60154.
-![Target account](../screenshots/WazuhAccountCreationDetection.png)
+![Target account](../screenshots/WazuhPrivilegeAssignmentDetection.png)
 
 ## 5. Investigation & Analysis
 
@@ -94,9 +94,11 @@ The two events were examined to establish the relationship between account creat
   - Event 4732: `S-1-5-21-637002889-1521823347-2763692688-1003`
 - The activity was performed by the account `Hmedy`.
 - The target group SID was `S-1-5-32-544`, identifying the built-in Administrators group.
+
+![Target account](../screenshots/abAdminCreation.png)
+
 ![Target account](../screenshots/AdministratorGroupModification.png)
 
-![Target account](../screenshots/WazuhPrivilegeAssignmentDetection.png)
 **Account State:**
 
 The account creation event indicated that the new account was disabled and had the `Password Not Required` attribute enabled.
