@@ -12,10 +12,17 @@ The objective is to verify whether Wazuh can detect this execution pattern using
 |---|---|
 | Target Endpoint | Windows 10 |
 | Wazuh Agent | Windows-Victim (001) |
+| Agent IP (at the time of the event) | 192.168.152.144 |
 | Wazuh Manager | wazuh-srv-01 |
 | Log Source | Sysmon – Event ID 1 (Process Create) |
 | Detection Rule | 92057 |
 | MITRE ATT&CK | T1059.001 – PowerShell |
+
+> **NETWORK CONFIGURATION NOTE**
+>
+> For this scenario, the Windows agent was temporarily switched to **NAT** because a required service had to be downloaded and installed on the endpoint. The Wazuh event generated during the test reported the agent IP address as **192.168.152.144**.
+>
+> This is a scenario-specific network configuration change. It should not be interpreted as a change to the lab's standard Host-only network topology.
 
 ## 3. Attack Simulation
 
@@ -26,7 +33,7 @@ The simulation was performed by launching a PowerShell child process from an exi
 - `-WindowStyle Hidden`: Starts the child process with a hidden window.
 - `-EncodedCommand`: Executes a Base64-encoded command.
 
-The command executed was:
+The child PowerShell process was launched with the following command:
 
 ```powershell
 $encoded = "dwBoAG8AYQBtAGkA"
@@ -61,7 +68,7 @@ Wazuh generated a Level 12 alert using built-in rule **92057**.
 | Event ID | 1 |
 | Process ID | 6808 |
 | Parent Process ID | 4328 |
-| User | DESKTOP-I0N5RK3\Hmedy |
+| User | DESKTOP-I0N5RK3\\Hmedy |
 | Integrity Level | High |
 | Detection Source | Sysmon |
 
@@ -74,11 +81,11 @@ The following evidence was confirmed:
 - **Process Image:** `powershell.exe`
 - **Parent Image:** `powershell.exe`
 - **Command Line:** Contains `-ExecutionPolicy Bypass`, `-WindowStyle Hidden`, and `-EncodedCommand`.
-- **User Context:** `DESKTOP-I0N5RK3\Hmedy`
+- **User Context:** `DESKTOP-I0N5RK3\\Hmedy`
 - **Process ID:** `6808`
 - **Parent Process ID:** `4328`
 
-![Sysmon Event Details - Suspicious PowerShell Execution](../screenshots/ssss.png)
+![Sysmon Process Creation Event - Investigation Evidence](../screenshots/ssss.png)
 
 ### Investigation Findings
 
