@@ -1,4 +1,4 @@
-# RDP Brute-Force Detection
+# Scenario 1 — RDP Brute-Force Detection
 
 ## 1. Scenario Overview
 
