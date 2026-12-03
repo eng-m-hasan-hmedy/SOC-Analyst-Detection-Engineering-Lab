@@ -1,4 +1,4 @@
-# New Administrator Account Created
+# Scenario 2 — New Administrator Account Created
 
 ## 1. Scenario Overview
 
