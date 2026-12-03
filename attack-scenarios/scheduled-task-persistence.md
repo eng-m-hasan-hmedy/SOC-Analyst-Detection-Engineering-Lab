@@ -98,7 +98,7 @@ Immediately upon task registration, Windows generated Security Event ID `4698` (
 ![Wazuh Dashboard Alert Rule 100111](../screenshots/Wazuh_Dashboard_Alert_Rule_100111.png)
 
 ### Evidence 2 — Windows Event Viewer (`Security Event ID 4698`)
-![Windows Event Viewer Event ID 4698](../images/04-schtasks-event-viewer.png)
+![Windows Event Viewer Event ID 4698](../screenshots/4698.png)
 
 ---
 
@@ -112,7 +112,7 @@ Inspecting the raw JSON event (`data.win.eventdata.taskContent`) in Wazuh Threat
 - **Process Correlation:** Windows Security telemetry linked the registration to `ClientProcessId: 8184` (`schtasks.exe`) spawned by `ParentProcessId: 4136` (`cmd.exe`).
 
 ### Evidence 3 — Wazuh Threat Hunting JSON Telemetry
-![Wazuh JSON Event Telemetry](../images/04-schtasks-json-details.png)
+![Wazuh JSON Event Telemetry](../screenshots/Schtasks-json.jpg)
 
 ---
 
